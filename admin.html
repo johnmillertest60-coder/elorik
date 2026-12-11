@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Elorik Beauty Store Manager</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer}
+.tabs button.on{background:#e91e63;color:#fff;border-color:#e91e63}
+.panel{display:none}.panel.on{display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #f0f0f0;text-align:left;font-size:14px;vertical-align:top}
+th{background:#fff0f5}
+input[type=number]{width:90px}
+.small{font-size:13px;color:#7a5a68}
+.card2{background:#fff;border:1px solid #f0d6de;border-radius:16px;padding:16px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ELORIK <span>BEAUTY</span><small>ADMIN • STORE MANAGER</small></div>
+  <nav class="nav"><a href="index.html">← Visit Store</a><button class="btn ghost" id="logoutBtn" style="width:auto;padding:8px 14px">Logout</button></nav>
+</header>
+<main class="wrap" id="loginBox" style="max-width:420px;margin-top:40px">
+  <div class="card2"><h2 style="margin-top:0">Admin Login</h2>
+  <p class="small">Default PIN: <b>1234</b> — change it in Settings after your first login. The PIN is saved only in this browser.</p>
+  <label>Admin PIN</label><input id="pinInput" type="password" inputmode="numeric" placeholder="1234">
+  <button class="btn" id="loginBtn" style="margin-top:12px">Login</button>
+  <p class="small" id="loginErr" style="color:#c00"></p></div>
+</main>
+
+<main class="wrap" id="adminBox" style="display:none">
+  <h1 style="margin:8px 0 0">Store Manager</h1>
+  <p class="small">Changes you make here appear on the store immediately (in this browser). For a backup, use <b>Export</b> below to download a JSON file and keep it safe — on Vercel, this data is saved in the browser (localStorage), not on a server.</p>
+  <div class="tabs">
+    <button data-tab="inv" class="on">📦 Inventory / Price</button>
+    <button data-tab="pay">💳 Payment — Google Pay QR</button>
+    <button data-tab="orders">🧾 Orders</button>
+    <button data-tab="add">➕ Add Product</button>
+    <button data-tab="set">⚙️ Settings &amp; Backup</button>
+  </div>
+
+  <section class="panel on" id="tab-inv">
+    <div class="card2"><b>How to update inventory:</b> <span class="small">Each shade has its own stock and price. Change the numbers, then tap <b>Save Inventory</b>. Set stock to 0 and that shade will show as “Out of Stock” on the site. At 5 or fewer, it shows “Only X left”.</span></div>
+    <div id="invList"></div>
+    <button class="btn" id="saveInvBtn" style="max-width:320px">💾 Save Inventory &amp; Prices</button>
+    <button class="btn ghost" id="resetBtn" style="max-width:320px;margin-top:10px">↺ Reset to Default Products</button>
+  </section>
+
+  <section class="panel" id="tab-pay">
+    <div class="card2">
+      <h3 style="margin-top:0">Google Pay — the only payment method</h3>
+      <label>Your Google Pay UPI ID *</label><input id="upiId" placeholder="e.g. your-name@okhdfcbank">
+      <p class="small">Once you enter a UPI ID, a QR is generated automatically at checkout, and the “Open in Google Pay App” button will also work.</p>
+      <label>Name shown on UPI</label><input id="upiName" placeholder="Elorik Beauty">
+      <label style="display:block;margin-top:12px">Upload your real Google Pay QR (optional — if uploaded, this QR is shown instead of the auto-generated one)</label>
+      <input type="file" id="qrFile" accept="image/*">
+      <div id="qrPreview" style="margin-top:10px"></div>
+      <button class="btn ghost" id="removeQrBtn" style="max-width:260px;margin-top:10px">Remove Uploaded QR</button>
+      <label style="display:block;margin-top:14px">WhatsApp number (customers can message you here after ordering — with country code, e.g. 9198XXXXXXXX)</label><input id="waNum" placeholder="91XXXXXXXXXX">
+      <button class="btn" id="savePayBtn" style="max-width:320px;margin-top:14px">💾 Save Payment Settings</button>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-orders">
+    <div class="card2"><b>Orders</b> <span class="small">— orders appear here when a customer taps Place Order. Check the payment in the Google Pay app using the UTR, then change the status.</span>
+    <div style="margin-top:10px"><button class="btn ghost" id="exportOrdersBtn" style="width:auto;padding:8px 14px">Download Orders (CSV)</button> <button class="btn ghost" id="clearOrdersBtn" style="width:auto;padding:8px 14px">Clear All Orders</button></div></div>
+    <div id="ordersList"></div>
+  </section>
+
+  <section class="panel" id="tab-add">
+    <div class="card2">
+      <h3 style="margin-top:0">Add a New Product</h3>
+      <label>Product Name *</label><input id="npName" placeholder="e.g. Lipstick — New Shade">
+      <label style="display:block;margin-top:10px">Category</label><input id="npCat" placeholder="Lipstick">
+      <label style="display:block;margin-top:10px">Description</label><textarea id="npDesc" rows="3"></textarea>
+      <label style="display:block;margin-top:10px">Price (₹) *</label><input id="npPrice" type="number" placeholder="299">
+      <label style="display:block;margin-top:10px">MRP (₹)</label><input id="npMrp" type="number" placeholder="399">
+      <label style="display:block;margin-top:10px">Shade / Variant Name</label><input id="npVar" placeholder="e.g. Rose Pink">
+      <label style="display:block;margin-top:10px">Stock</label><input id="npStock" type="number" placeholder="20">
+      <label style="display:block;margin-top:10px">Image — upload a file or enter an image URL</label>
+      <input type="file" id="npFile" accept="image/*"><input id="npImg" style="margin-top:8px" placeholder="images/xxx.jpg or https://...">
+      <button class="btn" id="addProductBtn" style="max-width:320px;margin-top:14px">➕ Add Product</button>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-set">
+    <div class="card2">
+      <h3 style="margin-top:0">Delivery &amp; PIN</h3>
+      <label>Delivery Charge (₹) — 0 means FREE</label><input id="delCharge" type="number" placeholder="0">
+      <label style="display:block;margin-top:10px">Free Delivery Above (₹)</label><input id="freeAbove" type="number" placeholder="499">
+      <label style="display:block;margin-top:10px">New Admin PIN (4 digits)</label><input id="newPin" placeholder="1234" maxlength="6">
+      <button class="btn" id="saveSetBtn" style="max-width:320px;margin-top:14px">💾 Save Settings</button>
+    </div>
+    <div class="card2">
+      <h3 style="margin-top:0">Backup / Restore</h3>
+      <p class="small">This is a static site — your data is saved in your browser. It will not appear on another phone or laptop when you open Admin there. So export the JSON file and keep it safe, and import it elsewhere to restore it. You can also update <b>products.json</b> from this export and redeploy on Vercel.</p>
+      <button class="btn" id="exportBtn" style="max-width:320px">⬇️ Export All Data (JSON)</button>
+      <label style="display:block;margin-top:12px">Import JSON file</label><input type="file" id="importFile" accept=".json,application/json">
+    </div>
+  </section>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>
