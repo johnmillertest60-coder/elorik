@@ -4,61 +4,178 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elorik Beauty — Gentle Skincare • Everyday Makeup</title>
 <meta name="description" content="Elorik Beauty — Shimmer Highlighter, Strawberry Blush & Lipstick, Liquid Matte & Glossy Lipstick, Highlighter Stick and Lip Liner Combo. Pay with Google Pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header>
-  <div class="logo">ELORIK <span>BEAUTY</span><small>GENTLE SKINCARE • EVERYDAY MAKEUP</small></div>
-  <nav class="nav">
-    <a href="#products">Shop</a>
-    <a href="#how">How to Order</a>
-    <a href="admin.html">Admin</a>
-    <button class="cart-btn" id="cartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+<body class="store">
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="utility-inner">
+    <p class="utility-promo"><b data-delivery-text>Free delivery on every order</b> <span class="sep">•</span> Pay securely with Google Pay (UPI)</p>
+    <nav class="utility-links" aria-label="Help">
+      <a href="#how">How to Order</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="https://www.instagram.com/elorikbeauty" target="_blank" rel="noopener">Instagram</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-main">
+    <a class="logo" href="#top" aria-label="Elorik Beauty home">ELORIK <span>BEAUTY</span><small>GENTLE SKINCARE • EVERYDAY MAKEUP</small></a>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search highlighter, lipstick, blush…" aria-label="Search products" autocomplete="off">
+    </form>
+    <div class="header-icons">
+      <button class="icon-btn" id="wishBtn" type="button" aria-label="Show my wishlist" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.9 4.9 0 0 1 9-3.6A4.9 4.9 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg>
+        <span class="icon-label">Wishlist</span><span class="icon-count" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="Open bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="icon-label">Bag</span><span class="icon-count cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="cat-nav" aria-label="Categories">
+    <div class="cat-nav-inner" id="catNav">
+      <a href="#shop" data-cat="all" class="on">Shop All</a>
+    </div>
   </nav>
 </header>
 
-<section class="hero">
-  <h1>A glow that suits <em>every age</em></h1>
-  <p>Shimmer Highlighter, Strawberry Blush &amp; Lipstick, Liquid Lipstick and Highlighter Stick — only the products we actually sell. No fakes, no extra branding.</p>
-  <span class="pill">✓ No cash — Google Pay (UPI) only</span>
-  <span class="pill">✓ Wholesale: Beauty Stores • Salons • Makeup Artists</span>
-  <span class="pill">✓ We verify your payment with the UTR after you order</span>
-</section>
+<main id="top">
 
-<main class="wrap">
-  <h2 id="products" style="margin:6px 0 4px">Shop All Products</h2>
-  <p style="color:#7a5a68;margin:0 0 16px">Choose a shade, set the quantity and add to cart. Stock is updated from the Admin Panel.</p>
-  <div class="grid" id="products"><p>Loading products…</p></div>
+  <!-- Value tiles -->
+  <section class="value-strip wrap" aria-label="Why shop with us">
+    <div class="value-tile tone-blush"><b>🚚 <span data-delivery-text>Free delivery on every order</span></b><span>Delivered to your door across India</span></div>
+    <div class="value-tile tone-lilac"><b>📱 Google Pay (UPI) only</b><span>No cash, no cards — just scan and pay</span></div>
+    <div class="value-tile tone-peach"><b>✓ Payment verified by UTR</b><span>We confirm every order on WhatsApp / phone</span></div>
+  </section>
 
-  <section id="how" style="margin-top:36px;background:#fff;border:1px solid #f0d6de;border-radius:18px;padding:20px">
-    <h2 style="margin-top:0">How to Order — 3 Steps</h2>
-    <ol style="line-height:1.9;color:#444">
-      <li>Choose a <b>product and shade</b> and tap <b>Add to Cart</b>.</li>
-      <li>At <b>Checkout</b>, enter your name, phone and address.</li>
-      <li><b>Scan the Google Pay QR</b> to pay, enter the <b>UTR / Transaction ID</b> and tap <b>Place Order</b>. We will verify the payment and confirm your order.</li>
+  <!-- Hero carousel -->
+  <section class="hero wrap" aria-roledescription="carousel" aria-label="Featured products">
+    <div class="hero-track" id="heroTrack">
+      <article class="slide tone-blush on">
+        <div class="slide-copy">
+          <p class="eyebrow">Bestseller <span>|</span> Online only</p>
+          <h1>A glow that suits <em>every age</em></h1>
+          <p>Shimmer Highlighter — an instant pink glow spray for parties, college and every day.</p>
+          <div class="slide-actions"><a class="btn pill" href="#shop" data-cat-link="Highlighter">Shop highlighters</a><a class="btn pill outline" href="#how">How to order</a></div>
+        </div>
+        <div class="slide-media"><img src="images/shimmer-highlighter.jpg" alt="Elorik Shimmer Highlighter"></div>
+      </article>
+      <article class="slide tone-lilac">
+        <div class="slide-copy">
+          <p class="eyebrow">Lipstick <span>|</span> Matte &amp; glossy</p>
+          <h1>Smooth colour, <em>no dry feel</em></h1>
+          <p>Liquid Matte and Glossy Lipsticks in shades from Classic Red to Deep Maroon.</p>
+          <div class="slide-actions"><a class="btn pill" href="#shop" data-cat-link="Lipstick">Shop lipsticks</a></div>
+        </div>
+        <div class="slide-media"><img src="images/liquid-matte.jpg" alt="Elorik Liquid Matte Lipstick"></div>
+      </article>
+      <article class="slide tone-peach">
+        <div class="slide-copy">
+          <p class="eyebrow">2-in-1 <span>|</span> Blush + lipstick</p>
+          <h1>One balm, <em>two looks</em></h1>
+          <p>Strawberry Blush &amp; Lipstick — a fingertip of pink for your cheeks and lips.</p>
+          <div class="slide-actions"><a class="btn pill" href="#shop" data-cat-link="Blush + Lipstick">Shop now</a></div>
+        </div>
+        <div class="slide-media"><img src="images/strawberry-blush.jpg" alt="Elorik Strawberry Blush and Lipstick"></div>
+      </article>
+    </div>
+    <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Previous slide">‹</button>
+    <button class="hero-arrow next" id="heroNext" type="button" aria-label="Next slide">›</button>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <!-- Shop by category -->
+  <section class="wrap section" aria-labelledby="catTitle">
+    <div class="section-head"><div><h2 id="catTitle">Shop by Category</h2><p>Only the products we actually sell — no fakes, no extra branding.</p></div></div>
+    <div class="bubbles" id="catBubbles"></div>
+  </section>
+
+  <!-- Products -->
+  <section class="wrap section" id="shop" aria-labelledby="shopTitle">
+    <div class="section-head">
+      <div><h2 id="shopTitle">Shop All Products</h2><p id="resultCount">Loading products…</p></div>
+      <label class="sort">Sort by
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="activeFilters" hidden></div>
+    <div class="grid" id="products"><p>Loading products…</p></div>
+  </section>
+
+  <!-- Promo tiles -->
+  <section class="wrap section promo-row" id="wholesale">
+    <div class="promo-tile tone-sand">
+      <p class="eyebrow">Wholesale</p>
+      <h3>For beauty stores, salons &amp; makeup artists</h3>
+      <p>Buying in bulk? Message us on Instagram for wholesale prices and stock.</p>
+      <a class="btn pill" href="https://www.instagram.com/elorikbeauty" target="_blank" rel="noopener">Message @elorikbeauty</a>
+    </div>
+    <div class="promo-tile tone-blush promo-media">
+      <div>
+        <p class="eyebrow">Combo • 12 shades</p>
+        <h3>Lip liner + lipstick, matched for you</h3>
+        <p>Every shade comes as a ready-made pair.</p>
+        <a class="btn pill" href="#shop" data-cat-link="Combo">Shop combos</a>
+      </div>
+      <img src="images/lip-liner-combo.jpg" alt="Elorik Lip Liner and Lipstick Combo" loading="lazy">
+    </div>
+  </section>
+
+  <!-- How to order -->
+  <section class="wrap section" id="how" aria-labelledby="howTitle">
+    <div class="section-head"><div><h2 id="howTitle">How to Order — 3 Steps</h2><p>Simple, safe and verified by us.</p></div></div>
+    <ol class="steps">
+      <li><span class="step-num">1</span><b>Choose a product &amp; shade</b><p>Pick your shade and quantity, then tap <b>Add to bag</b>.</p></li>
+      <li><span class="step-num">2</span><b>Enter your details</b><p>At <b>Checkout</b>, enter your name, phone and address.</p></li>
+      <li><span class="step-num">3</span><b>Pay with Google Pay</b><p>Scan the QR, enter the <b>UTR / Transaction ID</b> and tap <b>Place Order</b>. We verify and confirm.</p></li>
     </ol>
     <p class="note">There is only one payment method — <b>Google Pay (UPI QR / UPI ID)</b>. Cards, COD and other payment options are not available on this site.</p>
   </section>
 </main>
 
-<footer>© <span id="year"></span> Elorik Beauty • Instagram: @elorikbeauty • <a href="admin.html">Admin / Manage Store</a></footer>
+<footer class="site-footer">
+  <div class="footer-cols wrap">
+    <div class="footer-brand">
+      <div class="logo">ELORIK <span>BEAUTY</span><small>GENTLE SKINCARE • EVERYDAY MAKEUP</small></div>
+      <p>A glow that suits every age.</p>
+    </div>
+    <div><h4>Shop</h4><ul id="footerCats"><li><a href="#shop" data-cat-link="all">All Products</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#how">How to Order</a></li><li><a href="#how">Payment: Google Pay only</a></li><li><a href="#wholesale">Wholesale</a></li></ul></div>
+    <div><h4>Follow us</h4><ul><li><a href="https://www.instagram.com/elorikbeauty" target="_blank" rel="noopener">Instagram @elorikbeauty</a></li><li><a href="admin.html">Admin / Manage Store</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> Elorik Beauty. All rights reserved.</div>
+</footer>
 
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Cart">
-  <header><b style="font-size:18px">Your Cart 🛒</b><button class="btn ghost" id="closeDrawer" style="width:auto;padding:8px 14px">✕ Close</button></header>
+<aside class="drawer" id="drawer" aria-label="Bag">
+  <header><b style="font-size:18px">Your Bag</b><button class="btn ghost" id="closeDrawer" style="width:auto;padding:8px 14px">✕ Close</button></header>
   <div class="drawer-body"><div id="cartItems"></div></div>
   <div class="drawer-foot">
-    <p style="display:flex;justify-content:space-between;margin:6px 0"><span>Subtotal</span><b id="subTotal">₹0</b></p>
-    <p style="display:flex;justify-content:space-between;margin:6px 0"><span>Delivery</span><b id="delFee">FREE</b></p>
-    <p style="display:flex;justify-content:space-between;margin:6px 0;font-size:18px"><span>Total</span><b id="grandTotal">₹0</b></p>
-    <button class="btn" id="checkoutBtn">Checkout — Pay with Google Pay →</button>
+    <p class="sum-row"><span>Subtotal</span><b id="subTotal">₹0</b></p>
+    <p class="sum-row"><span>Delivery</span><b id="delFee">FREE</b></p>
+    <p class="sum-row total"><span>Total</span><b id="grandTotal">₹0</b></p>
+    <button class="btn pill" id="checkoutBtn">Checkout — Pay with Google Pay →</button>
   </div>
 </aside>
 
 <div class="modal" id="checkoutModal">
   <div class="modal-card">
     <h2 style="margin-top:0">Checkout — Google Pay</h2>
-    <p style="color:#7a5a68">Items: <span id="coItems"></span><br>Total payable: <b id="coTotal" style="font-size:20px;color:#e91e63"></b></p>
+    <p class="muted">Items: <span id="coItems"></span><br>Total payable: <b id="coTotal" class="accent" style="font-size:20px"></b></p>
     <form id="orderForm">
       <label>Full Name *</label><input id="fName" required placeholder="Your name">
       <label style="display:block;margin-top:10px">Phone (WhatsApp) *</label><input id="fPhone" required inputmode="tel" placeholder="98XXXXXXXX">
@@ -67,15 +184,15 @@
       <div class="qr-box" id="qrWrap">
         <img id="qrImg" alt="Google Pay QR">
         <div class="upi-id" id="upiIdText"></div>
-        <p id="qrNote" style="color:#7a5a68;font-size:13px"></p>
-        <a id="payUpiBtn" class="btn green" style="display:block;text-align:center;margin-top:10px" href="#">📱 Open in Google Pay App / Pay Now</a>
-        <p style="font-size:13px;color:#7a5a68">If you are on your phone, tap the button above — Google Pay will open with the amount already filled in.</p>
+        <p id="qrNote" class="muted" style="font-size:13px"></p>
+        <a id="payUpiBtn" class="btn green pill" style="display:block;text-align:center;margin-top:10px" href="#">📱 Open in Google Pay App / Pay Now</a>
+        <p class="muted" style="font-size:13px">If you are on your phone, tap the button above — Google Pay will open with the amount already filled in.</p>
       </div>
       <p class="note" id="qrNote2">After paying, enter the <b>UTR / Transaction ID (12 digits)</b> shown in Google Pay below — your order cannot be verified without it.</p>
       <label style="display:block;margin-top:10px">UTR / Transaction ID (after paying on Google Pay)</label><input id="fUtr" placeholder="e.g. 123456789012">
       <div style="display:flex;gap:10px;margin-top:16px">
-        <button type="button" class="btn ghost" id="closeCheckout">Back</button>
-        <button type="submit" class="btn">✓ Place Order</button>
+        <button type="button" class="btn ghost pill" id="closeCheckout">Back</button>
+        <button type="submit" class="btn pill">✓ Place Order</button>
       </div>
     </form>
   </div>
@@ -86,9 +203,9 @@
     <div class="tick">🎉</div>
     <h2>Order received!</h2>
     <p>Order ID: <b id="orderIdText"></b><br>Total: <b id="orderTotalText"></b></p>
-    <p style="color:#7a5a68">We will verify your Google Pay payment using the UTR and confirm on WhatsApp / phone.</p>
-    <a id="waBtn" class="btn green" style="display:none;margin-bottom:10px" target="_blank" rel="noopener">Send Order on WhatsApp</a>
-    <button class="btn" id="closeSuccess">Continue Shopping</button>
+    <p class="muted">We will verify your Google Pay payment using the UTR and confirm on WhatsApp / phone.</p>
+    <a id="waBtn" class="btn green pill" style="display:none;margin-bottom:10px" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+    <button class="btn pill" id="closeSuccess">Continue Shopping</button>
   </div>
 </div>
 
